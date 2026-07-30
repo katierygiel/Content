@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katie's Content Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Quicksand:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF4E4;
+    --paper-2:#F6ECD6;
+    --ink:#2E2A22;
+    --ink-soft:#5b5546;
+    --plum:#7C3357;
+    --plum-soft:#a85c81;
+    --sunflower:#F2B705;
+    --sunflower-soft:#f7d155;
+    --sage:#74845a;
+    --sage-soft:#a3b183;
+    --sky:#3f7080;
+    --sky-soft:#7fa8b5;
+    --rust:#c4622d;
+    --line: rgba(46,42,34,0.15);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(242,183,5,0.10), transparent 40%),
+      radial-gradient(circle at 92% 85%, rgba(124,51,87,0.08), transparent 45%),
+      var(--paper);
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    padding: 36px 18px 60px;
+  }
+
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* ---- Header ---- */
+  header{
+    text-align:center;
+    margin-bottom: 34px;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(34px, 6vw, 54px);
+    margin: 0 0 8px;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+
+  h1 .accent{
+    color: var(--plum);
+    font-style: normal;
+  }
+
+  .subtitle{
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .sunflower-doodle{
+    position:absolute;
+    top: -18px;
+    right: 6%;
+    font-size: 34px;
+    transform: rotate(12deg);
+  }
+  .sunflower-doodle.left{
+    right:auto; left:6%; transform: rotate(-16deg); font-size:26px; top:-6px;
+  }
+
+  /* ---- Legend ---- */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom: 34px;
+  }
+  .pill{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #fff;
+    white-space:nowrap;
+  }
+  .pill.hyrox{ background: var(--sage); }
+  .pill.design{ background: var(--plum); }
+  .pill.life{ background: var(--sunflower); color: var(--ink); }
+  .pill.sports{ background: var(--sky); }
+  .pill.recap{ background: var(--rust); }
+
+  /* ---- Grid ---- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 880px){
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px 20px 20px;
+    position: relative;
+    box-shadow: 0 1px 0 rgba(46,42,34,0.04);
+    transition: transform 0.15s ease;
+  }
+  .card:hover{ transform: translateY(-3px); }
+
+  /* washi tape */
+  .tape{
+    position:absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    color: #fff;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+  .card:nth-child(odd) .tape{ transform: translateX(-50%) rotate(2deg); }
+
+  .card.mon .tape, .card.thu .tape{ background: var(--sage); }
+  .card.tue .tape{ background: var(--sky); }
+  .card.wed .tape{ background: var(--sunflower); color: var(--ink); }
+  .card.fri .tape{ background: var(--plum); }
+  .card.sat .tape{ background: var(--rust); }
+  .card.sun .tape{ background: var(--plum-soft); }
+
+  .day-name{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 10px 0 2px;
+  }
+
+  .pillar-tag{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .what{
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .hook{
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    font-family: 'Fraunces', serif;
+  }
+
+  .check-row{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+
+  .check-row input{
+    width: 16px;
+    height: 16px;
+    accent-color: var(--plum);
+    cursor:pointer;
+  }
+
+  .check-row label{
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+
+  /* ---- Tip strip ---- */
+  .tip{
+    margin-top: 38px;
+    background: var(--plum);
+    color: #fff;
+    border-radius: 6px;
+    padding: 22px 26px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .tip .icon{ font-size: 26px; line-height:1; }
+  .tip h2{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 0 0 6px;
+  }
+  .tip p{
+    margin:0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 30px;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .week-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .nav-btn{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-btn:hover{ background: var(--plum); color:#fff; border-color: var(--plum); }
+  .week-label{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    min-width: 220px;
+    text-align:center;
+  }
+
+  .note-field{
+    width:100%;
+    resize: vertical;
+    min-height: 44px;
+    border: 1px dashed var(--line);
+    background: rgba(255,255,255,0.5);
+    border-radius: 4px;
+    font-family:'Quicksand', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+  }
+  .note-field:focus{
+    outline: none;
+    border-color: var(--plum-soft);
+    background: #fff;
+  }
+  .note-label{
+    font-family:'Space Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    margin-bottom: 4px;
+    display:block;
+  }
+
+  .save-status{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 22px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .save-status.show{ opacity: 0.85; }
+
+  .progress-wrap{
+    max-width: 980px;
+    margin: 0 auto 26px;
+    text-align:center;
+  }
+  .progress-label{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .progress-track{
+    height: 8px;
+    background: var(--paper-2);
+    border-radius: 999px;
+    overflow:hidden;
+    border: 1px solid var(--line);
+  }
+  .progress-fill{
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sunflower), var(--plum));
+    transition: width 0.3s ease;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="sunflower-doodle">🌻</span>
+    <span class="sunflower-doodle left">✷</span>
+    <div class="eyebrow">weekly content plan</div>
+    <h1>katie's <span class="accent">content</span> calendar</h1>
+    <p class="subtitle">7 days, mostly photos, zero reinventing the wheel every Sunday. Batch it, post it, live your life.</p>
+  </header>
+
+  <div class="legend">
+    <span class="pill hyrox">🏋️ hyrox / training</span>
+    <span class="pill design">🎨 design / work</span>
+    <span class="pill life">📸 life / photo dump</span>
+    <span class="pill sports">⚾ softball / sports</span>
+    <span class="pill recap">🗓️ recap / vlog</span>
+  </div>
+
+  <div class="week-nav">
+    <button class="nav-btn" id="prevWeek" onclick="changeWeek(-1)">← prev</button>
+    <div class="week-label" id="weekLabel">Loading…</div>
+    <button class="nav-btn" id="nextWeek" onclick="changeWeek(1)">next →</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="progressText">0 / 7 posted this week</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="grid" id="grid">
+    <!-- cards are rendered by JS so dates + saved notes stay in sync -->
+  </div>
+
+  <div class="save-status" id="saveStatus">saved ✓</div>
+
+  <div class="tip">
+    <div class="icon">🧺</div>
+    <div>
+      <h2>Sunday batching ritual</h2>
+      <p>Before you post Sunday's recap: dump every photo from the week into one album, pick 15–20 keepers, and write out 3–4 hooks for next week while you're already in the zone. That's your whole week prepped in about 20 minutes — future you says thanks.</p>
+    </div>
+  </div>
+
+  <footer>reset every Monday · check the boxes as you post</footer>
+
+</div>
+
+<script>
+  const DAYS = [
+    { key:'mon', name:'Design Day', tag:'🎨 design / work', cls:'mon',
+      what:"Progress + final photo carousel of whatever you're making",
+      hook:'"making a graphic for ___" — screenshots of the process, then the reveal' },
+    { key:'tue', name:'Training Day', tag:'🏋️ hyrox / training', cls:'tue',
+      what:'Workout of the day, PR, gym mirror pic, or short clip',
+      hook:'"pov: hyrox training block, day ___"' },
+    { key:'wed', name:'Photo Dump', tag:'📸 life / photo dump', cls:'wed',
+      what:'2–4 random pics from the week so far, low effort, no theme needed',
+      hook:'"photo dump: chaos edition 🌻"' },
+    { key:'thu', name:'Sports Day', tag:'⚾ softball / sports', cls:'thu',
+      what:'Game pics, POV from the stands, or another sports design piece',
+      hook:'"making a graphic for one player on each MLB team" style series' },
+    { key:'fri', name:'Off Day', tag:'📸 life / photo dump', cls:'fri',
+      what:'Getting ready / going out photo set — your strongest natural style',
+      hook:'"friday off day!" (this format already performs, keep doing it)' },
+    { key:'sat', name:'Weekend Dump', tag:'📸 life / photo dump', cls:'sat',
+      what:'Weekend photos, event, concert, or a night out set',
+      hook:'"weekend in photos" carousel with trending audio' },
+    { key:'sun', name:'Recap + Batch', tag:'🗓️ recap / vlog', cls:'sun',
+      what:'Week-in-my-life carousel or a short talking-to-camera clip',
+      hook:'"week in my life as a [hyrox girl / design student / etc]"' },
+  ];
+
+  let weekOffset = 0; // 0 = current week, -1 = last week, +1 = next week
+  let saveTimeout = null;
+
+  function getMonday(offset){
+    const now = new Date();
+    const day = now.getDay(); // 0 = Sunday
+    const diffToMonday = (day === 0 ? -6 : 1 - day);
+    const monday = new Date(now);
+    monday.setHours(0,0,0,0);
+    monday.setDate(now.getDate() + diffToMonday + offset*7);
+    return monday;
+  }
+
+  function fmtDate(d){
+    return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+
+  function weekKey(monday){
+    // YYYY-MM-DD of the Monday, used as storage key
+    return monday.toISOString().slice(0,10);
+  }
+
+  function renderGrid(monday){
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    DAYS.forEach((d, i) => {
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + i);
+      const card = document.createElement('div');
+      card.className = 'card ' + d.cls;
+      card.innerHTML = `
+        <div class="tape">${date.toLocaleDateString('en-US',{weekday:'long'})}</div>
+        <div class="day-name">${d.name} <span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-soft);font-style:normal;">· ${fmtDate(date)}</span></div>
+        <div class="pillar-tag">${d.tag}</div>
+        <div class="what">${d.what}</div>
+        <div class="hook">${d.hook}</div>
+        <span class="note-label">your note this week</span>
+        <textarea class="note-field" id="note-${d.key}" placeholder="e.g. specific idea, sound to use, who to tag..."></textarea>
+        <div class="check-row">
+          <input type="checkbox" id="chk-${d.key}" onchange="onFieldChange()">
+          <label for="chk-${d.key}">posted</label>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  async function loadWeek(){
+    const monday = getMonday(weekOffset);
+    const sunday = new Date(monday); sunday.setDate(monday.getDate()+6);
+    document.getElementById('weekLabel').textContent =
+      (weekOffset === 0 ? 'This week · ' : '') + fmtDate(monday) + ' – ' + fmtDate(sunday);
+
+    renderGrid(monday);
+
+    const key = 'week:' + weekKey(monday);
+    try{
+      const result = await window.storage.get(key, false);
+      if(result && result.value){
+        const data = JSON.parse(result.value);
+        DAYS.forEach(d => {
+          if(data[d.key]){
+            document.getElementById('chk-'+d.key).checked = !!data[d.key].checked;
+            document.getElementById('note-'+d.key).value = data[d.key].note || '';
+          }
+        });
+      }
+    }catch(e){
+      // no saved data for this week yet — that's fine, cards stay blank
+    }
+
+    // attach note listeners
+    DAYS.forEach(d => {
+      document.getElementById('note-'+d.key).addEventListener('input', onFieldChange);
+    });
+
+    updateProgress();
+  }
+
+  function onFieldChange(){
+    updateProgress();
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveWeek, 500);
+  }
+
+  async function saveWeek(){
+    const monday = getMonday(weekOffset);
+    const key = 'week:' + weekKey(monday);
+    const data = {};
+    DAYS.forEach(d => {
+      data[d.key] = {
+        checked: document.getElementById('chk-'+d.key).checked,
+        note: document.getElementById('note-'+d.key).value
+      };
+    });
+    try{
+      await window.storage.set(key, JSON.stringify(data), false);
+      const status = document.getElementById('saveStatus');
+      status.textContent = 'saved ✓';
+      status.classList.add('show');
+      setTimeout(()=> status.classList.remove('show'), 1200);
+    }catch(e){
+      const status = document.getElementById('saveStatus');
+      status.textContent = 'couldn\'t save — try again';
+      status.classList.add('show');
+    }
+  }
+
+  function updateProgress(){
+    let count = 0;
+    DAYS.forEach(d => {
+      if(document.getElementById('chk-'+d.key).checked) count++;
+    });
+    document.getElementById('progressText').textContent = count + ' / 7 posted this week';
+    document.getElementById('progressFill').style.width = (count/7*100) + '%';
+  }
+
+  function changeWeek(delta){
+    weekOffset += delta;
+    loadWeek();
+  }
+
+  loadWeek();
+</script>
+
+</body>
+</html>
